@@ -1,11 +1,12 @@
 import ExpenseForm from "./components/ExpenseForm";
 import { useState } from "react";
 import ExpenseList from "./components/ExpenseList";
+import ExpenseSummary from "./components/ExpenseSumamry";
 
 function App() {
   const [expenseList, setExpenseList] = useState([]);
   const [description, setDescription] = useState("");
-  const [amount, setAmount] = useState();
+  const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
 
   function handleAddExpense() {
@@ -22,6 +23,16 @@ function App() {
 
       return newList;
     });
+
+    setDescription("");
+    setAmount("");
+    setCategory("");
+  }
+
+  function handleDeleteExpense(id) {
+    setExpenseList((prevExpense) =>
+      prevExpense.filter((list) => list.id !== id),
+    );
   }
 
   return (
@@ -44,12 +55,14 @@ function App() {
           title="Category:"
           onChange={setCategory}
           value={category}
+          inputType="select"
         />
 
         <button onClick={handleAddExpense}>Add Expense</button>
       </section>
       <section>
-        <ExpenseList list={expenseList} />
+        <ExpenseList list={expenseList} onDelete={handleDeleteExpense} />
+        <ExpenseSummary list={expenseList} />
       </section>
     </>
   );
