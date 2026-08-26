@@ -3,13 +3,15 @@ export default function ExpenseForm({ title, inputType, onChange, value }) {
     <p>
       <b>{title}</b>{" "}
       {inputType === "select" ? (
-        <select name="category">
-          <option>Food</option>
-          <option>Transport</option>
-          <option>Entertainment</option>
+        <select name="category" required>
+          <option value="">Select a Category</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Entertainment">Entertainment</option>
         </select>
       ) : (
         <input
+          required
           type={inputType}
           onChange={(event) => {
             onChange(event.target.value);

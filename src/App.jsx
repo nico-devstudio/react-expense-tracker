@@ -9,7 +9,9 @@ function App() {
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
 
-  function handleAddExpense() {
+  function handleAddExpense(event) {
+    event.preventDefault();
+
     setExpenseList((prevExpense) => {
       const newList = [
         ...prevExpense,
@@ -39,26 +41,30 @@ function App() {
     <>
       <section>
         <h1>Expense Tracker</h1>
-        <ExpenseForm
-          title="Description:"
-          inputType="text"
-          onChange={setDescription}
-          value={description}
-        />
-        <ExpenseForm
-          title="Amount:"
-          inputType="number"
-          onChange={setAmount}
-          value={amount}
-        />
-        <ExpenseForm
-          title="Category:"
-          onChange={setCategory}
-          value={category}
-          inputType="select"
-        />
+        <form onSubmit={handleAddExpense}>
+          <ExpenseForm
+            title="Description:"
+            inputType="text"
+            onChange={setDescription}
+            value={description}
+            required
+          />
+          <ExpenseForm
+            title="Amount:"
+            inputType="number"
+            onChange={setAmount}
+            value={amount}
+            required
+          />
+          <ExpenseForm
+            title="Category:"
+            onChange={setCategory}
+            value={category}
+            inputType="select"
+          />
 
-        <button onClick={handleAddExpense}>Add Expense</button>
+          <button type="submit">Add Expense</button>
+        </form>
       </section>
       <section>
         <ExpenseList list={expenseList} onDelete={handleDeleteExpense} />
